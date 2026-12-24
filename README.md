@@ -1,8 +1,8 @@
-# Speedwright Speed Doctor
+# Speedwright Site Speed Audit
 
 Free, read-only WordPress plugin that finds what is slowing a site down: server, database, content and front end.
 
-**Download:** [speedwright-speed-doctor.zip](./speedwright-speed-doctor.zip) (click the file, then "Download raw file"). Then in WordPress go to Plugins, Add New, Upload Plugin.
+**Install:** download the latest release, then in WordPress go to Plugins, Add New, Upload Plugin.
 
 ## What it checks
 

@@ -1,4 +1,4 @@
-=== Speedwright Speed Doctor ===
+=== Speedwright Site Speed Audit ===
 Contributors: itsdarshanpatel
 Tags: performance, speed, optimization, database, site health
 Requires at least: 5.8
@@ -14,7 +14,7 @@ Free, read-only WordPress speed check: PHP, caching, database, images, plugins a
 
 A read-only check of the server, database, content and front end for speed problems. It changes nothing on your site.
 
-Open **Tools &rarr; Speed Doctor** and press "Run the scan". You get a score from 0 to 100, every finding in plain language, and a short fix for each problem. Use "Copy report" to share the result with your developer or host.
+Open **Tools &rarr; Site Speed Audit** and press "Run the scan". You get a score from 0 to 100, every finding in plain language, and a short fix for each problem. Use "Copy report" to share the result with your developer or host.
 
 * Read-only: nothing is changed, nothing is stored.
 * No tracking, no external service for scoring, no upsells.
@@ -26,7 +26,7 @@ Built by [Darshan Patel](https://itsdarshanpatel.com), WordPress developer.
 
 1. Upload the plugin folder to `/wp-content/plugins/`, or install the zip from Plugins &rarr; Add New &rarr; Upload.
 2. Activate the plugin.
-3. Go to Tools &rarr; Speed Doctor and run the scan.
+3. Go to Tools &rarr; Site Speed Audit and run the scan.
 
 == Frequently Asked Questions ==
 

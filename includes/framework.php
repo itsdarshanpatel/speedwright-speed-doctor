@@ -2,7 +2,7 @@
 /**
  * Shared admin scanner framework (prefix: dpssd).
  *
- * @package Speedwright_Speed_Doctor
+ * @package Speedwright_Site_Speed_Audit
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -44,7 +44,7 @@ function dpssd_run_check( $callback, $id, $title ) {
 		$out = call_user_func( $callback );
 	} catch ( \Throwable $e ) {
 		return array(
-			dpssd_result( $id, 'info', $title, __( 'This check could not run on your server, so it was skipped.', 'speedwright-speed-doctor' ) ),
+			dpssd_result( $id, 'info', $title, __( 'This check could not run on your server, so it was skipped.', 'speedwright-site-speed-audit' ) ),
 		);
 	}
 	if ( ! is_array( $out ) ) {
@@ -119,9 +119,9 @@ function dpssd_score( $sections ) {
  */
 function dpssd_report_text( $sections, $sum ) {
 	$lines   = array();
-	$lines[] = 'Speedwright Speed Doctor - ' . home_url( '/' );
+	$lines[] = 'Speedwright Site Speed Audit - ' . home_url( '/' );
 	/* translators: %d: score from 0 to 100 */
-	$lines[] = sprintf( __( 'Score: %d/100', 'speedwright-speed-doctor' ), $sum['score'] );
+	$lines[] = sprintf( __( 'Score: %d/100', 'speedwright-site-speed-audit' ), $sum['score'] );
 	foreach ( $sections as $name => $rows ) {
 		$lines[] = '';
 		$lines[] = '== ' . $name . ' ==';
@@ -146,7 +146,7 @@ function dpssd_http( $url, $args = array() ) {
 			'timeout'     => 10,
 			'redirection' => 3,
 			'sslverify'   => apply_filters( 'https_local_ssl_verify', false ), // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- core filter.
-			'user-agent'  => 'Speedwright Speed Doctor/' . DPSSD_VERSION . '; ' . home_url( '/' ),
+			'user-agent'  => 'Speedwright Site Speed Audit/' . DPSSD_VERSION . '; ' . home_url( '/' ),
 			'headers'     => array( 'Cache-Control' => 'no-cache' ),
 		)
 	);
@@ -158,10 +158,10 @@ function dpssd_http( $url, $args = array() ) {
  */
 function dpssd_menu() {
 	$hook = add_management_page(
-		'Speedwright Speed Doctor',
-		'Speed Doctor',
+		'Speedwright Site Speed Audit',
+		'Site Speed Audit',
 		'manage_options',
-		'speedwright-speed-doctor',
+		'speedwright-site-speed-audit',
 		'dpssd_page'
 	);
 	if ( $hook ) {
@@ -179,7 +179,7 @@ add_action( 'admin_menu', 'dpssd_menu' );
 function dpssd_action_links( $links ) {
 	array_unshift(
 		$links,
-		'<a href="' . esc_url( admin_url( 'tools.php?page=speedwright-speed-doctor' ) ) . '">' . esc_html__( 'Open scanner', 'speedwright-speed-doctor' ) . '</a>'
+		'<a href="' . esc_url( admin_url( 'tools.php?page=speedwright-site-speed-audit' ) ) . '">' . esc_html__( 'Open scanner', 'speedwright-site-speed-audit' ) . '</a>'
 	);
 	return $links;
 }
@@ -189,8 +189,8 @@ add_filter( 'plugin_action_links_' . plugin_basename( DPSSD_FILE ), 'dpssd_actio
  * Admin CSS and JS (only on our page).
  */
 function dpssd_assets() {
-	wp_register_style( 'speedwright-speed-doctor', false, array(), DPSSD_VERSION );
-	wp_enqueue_style( 'speedwright-speed-doctor' );
+	wp_register_style( 'speedwright-site-speed-audit', false, array(), DPSSD_VERSION );
+	wp_enqueue_style( 'speedwright-site-speed-audit' );
 	$css = '.dpssd .dpssd-card{background:#fff;border:1px solid #dcdcde;border-radius:10px;padding:18px 22px;margin:16px 0;max-width:980px}'
 		. '.dpssd .dpssd-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}'
 		. '.dpssd .dpssd-score{width:96px;height:96px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:#fff}'
@@ -205,16 +205,16 @@ function dpssd_assets() {
 		. '.dpssd .dpssd-hide-ok .s-pass,.dpssd .dpssd-hide-ok .s-info{display:none}'
 		. '.dpssd .dpssd-tools{margin:12px 0}.dpssd .dpssd-tools label{margin-left:14px}'
 		. '.dpssd table.dpssd-table{border-collapse:collapse;max-width:980px;width:100%;background:#fff}.dpssd table.dpssd-table td,.dpssd table.dpssd-table th{border:1px solid #dcdcde;padding:6px 10px;text-align:left}';
-	wp_add_inline_style( 'speedwright-speed-doctor', $css );
-	wp_register_script( 'speedwright-speed-doctor', false, array(), DPSSD_VERSION, true );
-	wp_enqueue_script( 'speedwright-speed-doctor' );
+	wp_add_inline_style( 'speedwright-site-speed-audit', $css );
+	wp_register_script( 'speedwright-site-speed-audit', false, array(), DPSSD_VERSION, true );
+	wp_enqueue_script( 'speedwright-site-speed-audit' );
 	$js = "document.addEventListener('DOMContentLoaded',function(){"
 		. "var w=document.querySelector('.dpssd');if(!w){return;}"
 		. "var t=w.querySelector('#dpssd-onlyp');if(t){t.addEventListener('change',function(){w.classList.toggle('dpssd-hide-ok',t.checked);});}"
 		. "var b=w.querySelector('#dpssd-copy');if(b){b.addEventListener('click',function(){var a=w.querySelector('#dpssd-report');if(!a){return;}a.select();"
 		. "try{if(navigator.clipboard){navigator.clipboard.writeText(a.value);}else{document.execCommand('copy');}b.textContent=b.getAttribute('data-done');}catch(e){}});}"
 		. '});';
-	wp_add_inline_script( 'speedwright-speed-doctor', $js );
+	wp_add_inline_script( 'speedwright-site-speed-audit', $js );
 }
 
 /**
@@ -222,7 +222,7 @@ function dpssd_assets() {
  */
 function dpssd_page() {
 	if ( ! current_user_can( 'manage_options' ) ) {
-		wp_die( esc_html__( 'You do not have permission to view this page.', 'speedwright-speed-doctor' ) );
+		wp_die( esc_html__( 'You do not have permission to view this page.', 'speedwright-site-speed-audit' ) );
 	}
 	$ran      = false;
 	$sections = array();
@@ -243,22 +243,22 @@ function dpssd_page() {
 			'rel'    => array(),
 		),
 	);
-	echo '<div class="wrap dpssd"><h1>Speedwright Speed Doctor</h1>';
+	echo '<div class="wrap dpssd"><h1>Speedwright Site Speed Audit</h1>';
 	echo '<p>A read-only check of the server, database, content and front end for speed problems. It changes nothing on your site.</p>';
 	echo '<form method="post" action="">';
 	wp_nonce_field( 'dpssd_run', 'dpssd_nonce' );
-	echo '<p><button type="submit" name="dpssd_run" value="1" class="button button-primary button-hero">' . esc_html( $ran ? __( 'Run the scan again', 'speedwright-speed-doctor' ) : __( 'Run the scan', 'speedwright-speed-doctor' ) ) . '</button></p>';
+	echo '<p><button type="submit" name="dpssd_run" value="1" class="button button-primary button-hero">' . esc_html( $ran ? __( 'Run the scan again', 'speedwright-site-speed-audit' ) : __( 'Run the scan', 'speedwright-site-speed-audit' ) ) . '</button></p>';
 	echo '</form>';
 	if ( ! $ran ) {
-		echo '<p class="description">' . esc_html__( 'The scan only reads information. It does not change your site or settings.', 'speedwright-speed-doctor' ) . '</p></div>';
+		echo '<p class="description">' . esc_html__( 'The scan only reads information. It does not change your site or settings.', 'speedwright-site-speed-audit' ) . '</p></div>';
 		return;
 	}
 	$scored = ! empty( $sum['scored'] );
 	$cls    = ! $scored ? 'dpssd-ok' : ( $sum['score'] >= 80 ? 'dpssd-good' : ( $sum['score'] >= 55 ? 'dpssd-ok' : 'dpssd-bad' ) );
-	echo '<div class="dpssd-card"><div class="dpssd-head"><div class="dpssd-score ' . esc_attr( $cls ) . '" role="img" aria-label="' . esc_attr( sprintf( /* translators: %d: score */ __( 'Score %d out of 100', 'speedwright-speed-doctor' ), $sum['score'] ) ) . '">' . ( $scored ? (int) $sum['score'] : '&ndash;' ) . '</div><div>';
-	echo '<div class="dpssd-counts"><span>' . esc_html( sprintf( /* translators: %d: number */ __( 'Problems: %d', 'speedwright-speed-doctor' ), $sum['count']['fail'] ) ) . '</span><span>' . esc_html( sprintf( /* translators: %d: number */ __( 'Warnings: %d', 'speedwright-speed-doctor' ), $sum['count']['warn'] ) ) . '</span><span>' . esc_html( sprintf( /* translators: %d: number */ __( 'Passed: %d', 'speedwright-speed-doctor' ), $sum['count']['pass'] ) ) . '</span></div>';
-	echo '<div class="dpssd-tools"><label><input type="checkbox" id="dpssd-onlyp"> ' . esc_html__( 'Show only problems and warnings', 'speedwright-speed-doctor' ) . '</label> ';
-	echo '<button type="button" class="button" id="dpssd-copy" data-done="' . esc_attr__( 'Copied', 'speedwright-speed-doctor' ) . '">' . esc_html__( 'Copy report', 'speedwright-speed-doctor' ) . '</button></div>';
+	echo '<div class="dpssd-card"><div class="dpssd-head"><div class="dpssd-score ' . esc_attr( $cls ) . '" role="img" aria-label="' . esc_attr( sprintf( /* translators: %d: score */ __( 'Score %d out of 100', 'speedwright-site-speed-audit' ), $sum['score'] ) ) . '">' . ( $scored ? (int) $sum['score'] : '&ndash;' ) . '</div><div>';
+	echo '<div class="dpssd-counts"><span>' . esc_html( sprintf( /* translators: %d: number */ __( 'Problems: %d', 'speedwright-site-speed-audit' ), $sum['count']['fail'] ) ) . '</span><span>' . esc_html( sprintf( /* translators: %d: number */ __( 'Warnings: %d', 'speedwright-site-speed-audit' ), $sum['count']['warn'] ) ) . '</span><span>' . esc_html( sprintf( /* translators: %d: number */ __( 'Passed: %d', 'speedwright-site-speed-audit' ), $sum['count']['pass'] ) ) . '</span></div>';
+	echo '<div class="dpssd-tools"><label><input type="checkbox" id="dpssd-onlyp"> ' . esc_html__( 'Show only problems and warnings', 'speedwright-site-speed-audit' ) . '</label> ';
+	echo '<button type="button" class="button" id="dpssd-copy" data-done="' . esc_attr__( 'Copied', 'speedwright-site-speed-audit' ) . '">' . esc_html__( 'Copy report', 'speedwright-site-speed-audit' ) . '</button></div>';
 	echo '</div></div></div>';
 	echo '<textarea id="dpssd-report" readonly style="position:absolute;left:-9999px;top:0;width:1px;height:1px" aria-hidden="true" tabindex="-1">' . esc_textarea( dpssd_report_text( $sections, $sum ) ) . '</textarea>';
 	foreach ( $sections as $name => $rows ) {
@@ -268,20 +268,20 @@ function dpssd_page() {
 		echo '<h2 class="dpssd-sec">' . esc_html( $name ) . '</h2>';
 		foreach ( $rows as $r ) {
 			$labels = array(
-				'pass' => __( 'Good', 'speedwright-speed-doctor' ),
-				'warn' => __( 'Warning', 'speedwright-speed-doctor' ),
-				'fail' => __( 'Problem', 'speedwright-speed-doctor' ),
-				'info' => __( 'Info', 'speedwright-speed-doctor' ),
+				'pass' => __( 'Good', 'speedwright-site-speed-audit' ),
+				'warn' => __( 'Warning', 'speedwright-site-speed-audit' ),
+				'fail' => __( 'Problem', 'speedwright-site-speed-audit' ),
+				'info' => __( 'Info', 'speedwright-site-speed-audit' ),
 			);
 			echo '<div class="dpssd-row s-' . esc_attr( $r['status'] ) . '"><span class="dpssd-badge b-' . esc_attr( $r['status'] ) . '">' . esc_html( $labels[ $r['status'] ] ) . '</span><strong>' . esc_html( $r['title'] ) . '</strong>';
 			if ( '' !== $r['detail'] ) {
 				echo '<p class="dpssd-detail">' . wp_kses( $r['detail'], $allowed ) . '</p>';
 			}
 			if ( '' !== $r['fix'] && in_array( $r['status'], array( 'warn', 'fail' ), true ) ) {
-				echo '<p class="dpssd-fix"><strong>' . esc_html__( 'How to fix:', 'speedwright-speed-doctor' ) . '</strong> ' . wp_kses( $r['fix'], $allowed ) . '</p>';
+				echo '<p class="dpssd-fix"><strong>' . esc_html__( 'How to fix:', 'speedwright-site-speed-audit' ) . '</strong> ' . wp_kses( $r['fix'], $allowed ) . '</p>';
 			}
 			echo '</div>';
 		}
 	}
-	echo '<p style="margin-top:26px;color:#646970">' . wp_kses( sprintf( /* translators: %s: link to author */ __( 'Made by %s. Free and open source.', 'speedwright-speed-doctor' ), '<a href="https://itsdarshanpatel.com" target="_blank" rel="noopener">Darshan Patel</a>' ), $allowed ) . '</p></div>';
+	echo '<p style="margin-top:26px;color:#646970">' . wp_kses( sprintf( /* translators: %s: link to author */ __( 'Made by %s. Free and open source.', 'speedwright-site-speed-audit' ), '<a href="https://itsdarshanpatel.com" target="_blank" rel="noopener">Darshan Patel</a>' ), $allowed ) . '</p></div>';
 }

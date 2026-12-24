@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Speedwright Speed Doctor
+ * Plugin Name:       Speedwright Site Speed Audit
  * Plugin URI:        https://itsdarshanpatel.com/portfolio/
  * Description:       Free, read-only speed and health check for WordPress: PHP, caching, database bloat, images, plugins, cron and front end assets, with a score and clear fixes.
  * Version:           1.0.0
@@ -10,9 +10,9 @@
  * Author URI:        https://itsdarshanpatel.com
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       speedwright-speed-doctor
+ * Text Domain:       speedwright-site-speed-audit
  *
- * @package Speedwright_Speed_Doctor
+ * @package Speedwright_Site_Speed_Audit
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
