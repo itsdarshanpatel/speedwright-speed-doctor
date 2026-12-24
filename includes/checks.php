@@ -18,10 +18,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return array
  */
 function dpssd_checks() {
-	$s_srv  = __( 'Server and PHP', 'speedwright-speed-doctor' );
-	$s_db   = __( 'Database', 'speedwright-speed-doctor' );
-	$s_cont = __( 'Content clean-up', 'speedwright-speed-doctor' );
-	$s_plug = __( 'Plugins and cron', 'speedwright-speed-doctor' );
+	$s_srv   = __( 'Server and PHP', 'speedwright-speed-doctor' );
+	$s_db    = __( 'Database', 'speedwright-speed-doctor' );
+	$s_cont  = __( 'Content clean-up', 'speedwright-speed-doctor' );
+	$s_plug  = __( 'Plugins and cron', 'speedwright-speed-doctor' );
 	$s_front = __( 'Front end (home page as a visitor gets it)', 'speedwright-speed-doctor' );
 	return array(
 		array( $s_srv, 'php', __( 'PHP version', 'speedwright-speed-doctor' ), 'dpssd_check_php' ),
@@ -296,11 +296,11 @@ function dpssd_check_transients() {
  */
 function dpssd_check_revisions() {
 	global $wpdb;
-	$title = __( 'Post revisions', 'speedwright-speed-doctor' );
-	$n     = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'revision'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	$posts = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','auto-draft','nav_menu_item','customize_changeset','oembed_cache') AND post_status = 'publish'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	$cap   = defined( 'WP_POST_REVISIONS' ) ? WP_POST_REVISIONS : true;
-	$limit = ( true === $cap ) ? __( 'unlimited', 'speedwright-speed-doctor' ) : ( ( false === $cap || 0 === $cap ) ? __( 'off', 'speedwright-speed-doctor' ) : (string) (int) $cap );
+	$title  = __( 'Post revisions', 'speedwright-speed-doctor' );
+	$n      = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = 'revision'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$posts  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type NOT IN ('revision','auto-draft','nav_menu_item','customize_changeset','oembed_cache') AND post_status = 'publish'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$cap    = defined( 'WP_POST_REVISIONS' ) ? WP_POST_REVISIONS : true;
+	$limit  = ( true === $cap ) ? __( 'unlimited', 'speedwright-speed-doctor' ) : ( ( false === $cap || 0 === $cap ) ? __( 'off', 'speedwright-speed-doctor' ) : (string) (int) $cap );
 	$detail = sprintf(
 		/* translators: 1: revisions, 2: published items, 3: revision limit */
 		__( '%1$d revisions for %2$d published items. Revision limit: %3$s.', 'speedwright-speed-doctor' ),
@@ -326,10 +326,10 @@ function dpssd_check_revisions() {
  */
 function dpssd_check_trash() {
 	global $wpdb;
-	$title = __( 'Auto-drafts, trash and spam', 'speedwright-speed-doctor' );
-	$auto  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'auto-draft'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	$trash = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'trash'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-	$spam  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = 'spam'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$title  = __( 'Auto-drafts, trash and spam', 'speedwright-speed-doctor' );
+	$auto   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'auto-draft'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$trash  = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_status = 'trash'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$spam   = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->comments} WHERE comment_approved = 'spam'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 	$detail = sprintf(
 		/* translators: 1: auto-drafts, 2: trashed items, 3: spam comments */
 		__( '%1$d auto-drafts, %2$d trashed items, %3$d spam comments.', 'speedwright-speed-doctor' ),
@@ -487,19 +487,19 @@ function dpssd_home() {
  * Front end timing and headers.
  */
 function dpssd_check_front() {
-	$title = __( 'Response time and size', 'speedwright-speed-doctor' );
+	$title            = __( 'Response time and size', 'speedwright-speed-doctor' );
 	list( $res, $ms ) = dpssd_home();
 	if ( is_wp_error( $res ) ) {
 		return dpssd_result( 'front', 'info', $title, __( 'The home page could not be requested from the server, so front end checks were skipped.', 'speedwright-speed-doctor' ) );
 	}
-	$h       = wp_remote_retrieve_headers( $res );
-	$body    = (string) wp_remote_retrieve_body( $res );
-	$bytes   = strlen( $body );
-	$enc     = isset( $h['content-encoding'] ) ? (string) $h['content-encoding'] : '';
-	$cc      = isset( $h['cache-control'] ) ? (string) ( is_array( $h['cache-control'] ) ? implode( ', ', $h['cache-control'] ) : $h['cache-control'] ) : '';
-	$cached  = ! empty( $h['x-cache'] ) || ! empty( $h['cf-cache-status'] ) || ! empty( $h['x-litespeed-cache'] ) || ! empty( $h['x-proxy-cache'] ) || ! empty( $h['x-cache-status'] );
-	$notes   = array();
-	$status  = 'pass';
+	$h      = wp_remote_retrieve_headers( $res );
+	$body   = (string) wp_remote_retrieve_body( $res );
+	$bytes  = strlen( $body );
+	$enc    = isset( $h['content-encoding'] ) ? (string) $h['content-encoding'] : '';
+	$cc     = isset( $h['cache-control'] ) ? (string) ( is_array( $h['cache-control'] ) ? implode( ', ', $h['cache-control'] ) : $h['cache-control'] ) : '';
+	$cached = ! empty( $h['x-cache'] ) || ! empty( $h['cf-cache-status'] ) || ! empty( $h['x-litespeed-cache'] ) || ! empty( $h['x-proxy-cache'] ) || ! empty( $h['x-cache-status'] );
+	$notes  = array();
+	$status = 'pass';
 	if ( $ms > 1500 ) {
 		$status  = 'fail';
 		$notes[] = __( 'The page took longer than 1.5 seconds to build (measured from the server itself, so real visitors wait longer).', 'speedwright-speed-doctor' );
@@ -541,7 +541,7 @@ function dpssd_check_front() {
  * Assets grouped by source.
  */
 function dpssd_check_assets() {
-	$title = __( 'Scripts and styles by source', 'speedwright-speed-doctor' );
+	$title       = __( 'Scripts and styles by source', 'speedwright-speed-doctor' );
 	list( $res ) = dpssd_home();
 	if ( is_wp_error( $res ) ) {
 		return dpssd_result( 'assets', 'info', $title, __( 'The home page could not be requested from the server.', 'speedwright-speed-doctor' ) );
@@ -566,10 +566,10 @@ function dpssd_check_assets() {
 			$urls[] = array( 'css', $u );
 		}
 	}
-	$host    = wp_parse_url( home_url(), PHP_URL_HOST );
-	$groups  = array();
-	$js      = 0;
-	$css     = 0;
+	$host   = wp_parse_url( home_url(), PHP_URL_HOST );
+	$groups = array();
+	$js     = 0;
+	$css    = 0;
 	foreach ( $urls as $pair ) {
 		list( $type, $u ) = $pair;
 		'js' === $type ? ++$js : ++$css;

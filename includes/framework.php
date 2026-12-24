@@ -82,7 +82,12 @@ function dpssd_run_all() {
 function dpssd_score( $sections ) {
 	$earned = 0.0;
 	$total  = 0.0;
-	$count  = array( 'pass' => 0, 'warn' => 0, 'fail' => 0, 'info' => 0 );
+	$count  = array(
+		'pass' => 0,
+		'warn' => 0,
+		'fail' => 0,
+		'info' => 0,
+	);
 	foreach ( $sections as $rows ) {
 		foreach ( $rows as $r ) {
 			++$count[ $r['status'] ];
@@ -98,7 +103,11 @@ function dpssd_score( $sections ) {
 		}
 	}
 	$score = $total > 0 ? (int) round( $earned / $total * 100 ) : 0;
-	return array( 'score' => $score, 'count' => $count, 'scored' => $total > 0 );
+	return array(
+		'score'  => $score,
+		'count'  => $count,
+		'scored' => $total > 0,
+	);
 }
 
 /**
@@ -204,7 +213,7 @@ function dpssd_assets() {
 		. "var t=w.querySelector('#dpssd-onlyp');if(t){t.addEventListener('change',function(){w.classList.toggle('dpssd-hide-ok',t.checked);});}"
 		. "var b=w.querySelector('#dpssd-copy');if(b){b.addEventListener('click',function(){var a=w.querySelector('#dpssd-report');if(!a){return;}a.select();"
 		. "try{if(navigator.clipboard){navigator.clipboard.writeText(a.value);}else{document.execCommand('copy');}b.textContent=b.getAttribute('data-done');}catch(e){}});}"
-		. "});";
+		. '});';
 	wp_add_inline_script( 'speedwright-speed-doctor', $js );
 }
 
